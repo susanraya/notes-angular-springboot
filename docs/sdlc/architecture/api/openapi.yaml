@@ -2,6 +2,18 @@
 openapi: 3.1.0
 info:
   title: notes angular springboot
-  version: architecture-v0
+  version: architecture-v1
   description: Designed API from the approved architecture (not extracted from code).
-paths: {}
+paths:
+  /health:
+    get:
+      summary: Liveness/readiness probe for the provisioned Spring Boot service. The
+        notes app does not call this for any note operatio
+      description: Liveness/readiness probe for the provisioned Spring Boot service.
+        The notes app does not call this for any note operation; all note CRUD and
+        search happen in the browser.
+      operationId: get_health
+      parameters: []
+      responses:
+        '200':
+          description: '200 OK with { "status": "UP" }'
